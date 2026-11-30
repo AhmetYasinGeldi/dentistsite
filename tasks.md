@@ -83,7 +83,15 @@ Son güncelleme: 30 Kasım 2026 (PR #4, #5, #6, #7, #11, #12, #14, #15, #17, #21
 
 ## Test ekibi (Tuğba, Nezahat)
 
+### 66. S4'ün gerçek telefonda tekrar denenmesi ve log'daki dal adı
+- **Dosya:** `docs/test/senaryolar.md`, `logs/tugba.md` (PR #59)
+- **Sorun:** S4 tarayıcının cihaz modunda "Geçti" yazıldı, Nezahat ise gerçek Android telefonda Header'ın taştığını gördü (PR #55). Header kodu o tarihten beri değişmedi; sonuç cihaza göre değişiyor olabilir. Ayrıca 17 Kasım 22:40 log kaydında dal adı `<calistigin-branch-adi>` olarak kalmış.
+- **Yapılacak:** S4'ü en az bir gerçek telefonda (360-375 px civarı) tekrar dene, hangi cihazda ne gördüğünü tabloya yaz; taşma varsa "Başarısız" yap. Log'a yeni bir kayıt ekleyip 17 Kasım kaydının dalının `test-tugba` olduğunu belirt (eski kaydı değiştirme).
 
+### 67. Mobil test raporu için log kaydı
+- **Dosya:** `logs/nezahat.md`, `testler.md` (PR #55)
+- **Sorun:** PR #55'teki mobil test raporu için log kaydı eklenmedi.
+- **Yapılacak:** Sonraki PR'da `logs/nezahat.md` dosyasına AGENTS.md 13. bölüm formatında kayıt ekle (ne test edildi, hangi cihazda, sonuç).
 
 ## Karar verilen konular (Ahmet Yasin, 31 Ekim 2026)
 
