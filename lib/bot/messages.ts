@@ -105,12 +105,16 @@ export const notifications = {
 } as const;
 
 // ---------- Hata ve özel durum mesajları ----------
+const cancelDeadlinePassedBase =
+  "Randevunuza az süre kaldığı için iptal veya erteleme işlemini buradan yapamıyoruz. Lütfen kliniği arayın";
 export const errors = {
   notUnderstood: 'Anlayamadım, menüden seçer misiniz? "menü" yazarak menüye dönebilirsiniz.',
   invalidName: "Lütfen adınızı ve soyadınızı birlikte yazar mısınız?",
   hasActiveAppointment: "Zaten aktif bir randevunuz var. Ne yapmak istersiniz?",
   cancelDeadlinePassed: (clinicPhone: string): string =>
-    `Randevunuza az süre kaldığı için iptal veya erteleme işlemini buradan yapamıyoruz. Lütfen kliniği arayın: ${clinicPhone}`,
+     `${cancelDeadlinePassedBase}: ${clinicPhone}`,
+    // Klinik telefonu ayarlarda yoksa kullanılır.
+  cancelDeadlinePassedNoPhone: `${cancelDeadlinePassedBase}.`,
   slotTaken: "Seçtiğiniz saat az önce doldu. Başka bir saat seçebilir misiniz?",
   noSlotsOnDate: "Bu gün için boş saat kalmadı. Başka bir gün seçebilir misiniz?",
   medicalOrPrice: (clinicPhone: string): string =>

@@ -84,3 +84,13 @@
 - **Nasıl test edildi:** `npm run lint` hatasız. `npm run build` bu makinede tamamlanamadı: `/(site)/page` üretilirken `createPublicClient` (`components/site/Treatments.tsx`) hata verdi; yerelde `NEXT_PUBLIC_SUPABASE_*` ortam değişkenleri eksik. Hata `messages.ts` ile ilgili değil. `npx tsc --noEmit` hatasız tamamlandı. WhatsApp üzerinden deneme yapılmadı.
 - **Açık konular:** Build yerelde ortam değişkenleri eksik olduğu için doğrulanamadı. #39, #43, #44 maddelerinin Ebru kısmı (telefonsuz metinler, tarih uyarı metni) sonraki PR'da yapılacak; Sevde kısmı `flow.ts`'te sürüyor.
 - **Başka ekipten istek:** Ahmet Yasin: yerelde build alabilmem için `.env.local` değerleri gerekiyor.
+
+## 2026-11-30 23:55 — 39. madde: telefonsuz "kliniği arayın" metni
+- **Kişi / araç:** Ebru / Claude
+- **Dal:** fix/clinic-phone-message
+- **Ne yapıldı:** `messages.ts` içinde "kliniği arayın" cümlesinin ortak kısmı `cancelDeadlinePassedBase` sabitine alındı. `errors.cancelDeadlinePassed` bu sabitten türetildi ve klinik telefonu ayarlarda yokken kullanılacak `errors.cancelDeadlinePassedNoPhone` metni eklendi. Telefon varsa çıktı aynı kaldı ("...arayın: +90 ..."), yoksa "...arayın." çıkıyor.
+- **Değişen dosyalar:** `lib/bot/messages.ts`, `logs/ebru.md`
+- **Neden:** `flow.ts`'teki `cancelDeadlinePassed("").replace(/:\s*$/, ".")` kırpması, cümle sonu değişirse sessizce bozulabiliyordu. Telefonsuz metin artık ayrı ve sabitten türüyor.
+- **Nasıl test edildi:** `npm run lint` hatasız. `npm run build` `.env.local` eksik olduğu için tamamlanamadı (`supabaseUrl is required`); derleme ve TypeScript aşamaları hatasız geçti. `cancelDeadlinePassed` çıktısının değişmediği koddan kontrol edildi.
+- **Açık konular:** `flow.ts` tarafı henüz güncellenmedi. `checkChangeAllowed` içindeki `replace` satırı kaldırılıp yerine `text.errors.cancelDeadlinePassedNoPhone` kullanılacak. O zamana kadar `flow.ts` eskisi gibi çalışıyor. Build sırasında Next.js 16.4.3 için güvenlik uyarısı çıktı (16.4.6 öneriliyor); bu PR'ın kapsamı dışında, ayrıca ele alınmalı.
+- **Başka ekipten istek:** Sevde: 39. maddenin `flow.ts` kısmı (`replace` yerine `text.errors.cancelDeadlinePassedNoPhone`). Ahmet Yasin: yerelde build alabilmek için `.env.local` değerleri.
