@@ -6,16 +6,16 @@ Açık işler ve PR incelemelerinde çıkan, birleştirmeyi engellemeyen küçü
 - Her madde: başlık, dosya (ve varsa PR numarası), sorun, yapılacak.
 - İşi alan kişi kendi dalında düzeltir, aynı dalda maddeyi bu dosyadan siler ve log kaydında hangi maddeyi kapattığını yazar.
 
-Son güncelleme: 16 Kasım 2026 (PR #4, #5, #6, #7, #11, #12, #14, #15, #17, #21, #22, #25, #31, #33, #35, #36, #37, #39, #40, #41, #42, #44, #46, #47, #49, #50, #52, #53 incelemesi)
+Son güncelleme: 30 Kasım 2026 (PR #4, #5, #6, #7, #11, #12, #14, #15, #17, #21, #22, #25, #31, #33, #35, #36, #37, #39, #40, #41, #42, #44, #46, #47, #49, #50, #52, #53, #55, #56, #57, #58, #59 incelemesi)
 
 ---
 
 ## Panel ekibi (Esma, Merve)
 
-### 63. Takvimde küçük düzeltmeler
-- **Dosya:** `app/admin/(dashboard)/takvim/page.tsx`, `components/admin/calendar-grid.tsx` (PR #50)
-- **Sorun:** (1) Doktor sorgusu `is_active` filtrelemiyor; pasif doktorlar da boş sütun olarak çıkıyor. (2) Haftalık görünümdeki kartlarda `rounded-brand` yerine `rounded` var. (3) `page.tsx`'te aynı hata kutusu (başlık + `role="alert"` paragraf) dört kez kopyalanmış; durum kontrolü `find` ile yapıldıktan sonra `map` içinde tekrar `throw` ile yapılıyor.
-- **Yapılacak:** (1) Aktif doktorları göster, pasif doktoru sadece o aralıkta randevusu varsa ekle. (2) Kartları `rounded-brand` yap. (3) Hata kutusunu sayfa içinde küçük bir bileşene al, gereksiz ikinci kontrolü kaldır.
+### 63. Pasif doktorun takvimde gerçek veriyle denenmesi
+- **Dosya:** `app/admin/(dashboard)/takvim/page.tsx` (PR #50, #53, #58)
+- **Sorun:** Kod düzeltmeleri (aktif doktor filtresi, `rounded-brand`, `CalendarError`) PR #53'te yapıldı. Pasif doktorun, seçili aralıkta randevusu varken sütun olarak çıkması ve randevusu yokken çıkmaması henüz gerçek veriyle denenmedi.
+- **Yapılacak:** Sahte bir doktoru pasif yapıp (Supabase'de, test verisiyle) randevulu ve randevusuz haftada takvimi dene, sonucu log'a yaz, maddeyi sil. Test verisi lazımsa Ahmet Yasin'den iste.
 
 ### 27. Durum filtrelerinin gerçek veriyle denenmesi
 - **Dosya:** `app/admin/(dashboard)/page.tsx` (PR #21)
@@ -76,9 +76,9 @@ Son güncelleme: 16 Kasım 2026 (PR #4, #5, #6, #7, #11, #12, #14, #15, #17, #21
 - **Sorun:** Doktor fotoğrafı `h-16 w-16`, baş harf yuvarlağı `h-14 w-14`; kartlar farklı boyda görünüyor. Header'da logo bağlantısı `focus:outline-none` ile klavye odağını gizliyor. Footer'daki WhatsApp butonunda `shadow-sm hover:shadow-md hover:-translate-y-0.5` var, marka kuralı gölge istemiyor ve diğer WhatsApp butonları sadece `hover:opacity-90` kullanıyor. Tedaviler başlığındaki "Toplam N aktif işlem" yazısında "aktif" iç sistem dili. Hakkımızda bölümündeki branş listesi (ortodonti, endodonti, çene cerrahisi) elle yazılmış, veritabanındaki doktorlarla uyuşmayabilir. Mobilde menü bağlantıları tamamen gizli.
 - **Yapılacak:** İki yuvarlağı aynı boyuta getir. `focus:outline-none` yerine `focus-visible:outline-2 focus-visible:outline-primary` kullan. Footer butonunu diğerleriyle aynı yap. Metni "Toplam N tedavi" yap. Branş cümlesini genel tut ya da doktor listesinden üret. Mobil menü gerekip gerekmediğine ekipçe karar ver.
 
-### 56. Header mobilde yatay taşma yapıyor olabilir
-- **Dosya:** `components/site/Header.tsx` (PR #44)
-- **Sorun:** Logo 180 px ve `shrink-0`, WhatsApp butonu da `shrink-0`; `gap-6` ve `px-4` ile birlikte toplam genişlik yaklaşık 410 px. 375 px ve daha dar telefonlarda sayfada yatay kaydırma çıkması bekleniyor (hesapla tespit edildi, tarayıcıda denenmedi). `AGENTS.md` bölüm 10 dar alanda işaret logosunu istiyor.
+### 56. Header mobilde yatay taşma yapıyor
+- **Dosya:** `components/site/Header.tsx` (PR #44, test raporu PR #55)
+- **Sorun:** Logo 180 px ve `shrink-0`, WhatsApp butonu da `shrink-0`; `gap-6` ve `px-4` ile birlikte toplam genişlik yaklaşık 410 px. Nezahat'ın Android telefonda Chrome ile yaptığı testte (PR #55) "WhatsApp Randevu" butonu sağdan taşıyor ve kesiliyor, sayfa yana kayıyor, hero görselinin sağında boş alan kalıyor. Tuğba'nın tarayıcı cihaz modundaki S4 testi (PR #59) taşma görmedi; sonuçlar çelişiyor, gerçek telefonda tekrar bakılmalı. `AGENTS.md` bölüm 10 dar alanda işaret logosunu istiyor.
 - **Yapılacak:** `md` altında `/logo/zb-dentist-isaret-renkli.svg`, `md` ve üstünde renkli tam logoyu göster ya da mobilde buton metnini kısalt. 360 px ve 375 px genişlikte yatay kaydırma olmadığını tarayıcıda dene, sonucu log'a yaz.
 
 ### 57. PR #44 log kaydında yanlış ve eksik bilgi
