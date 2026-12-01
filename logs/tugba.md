@@ -70,3 +70,13 @@
 - **Nasıl test edildi:** Canlı site (`https://dentistsite-ayg5.vercel.app`) ve `/admin` paneli üzerinden elle doğrulandı; tarayıcı cihaz modunda 360px ve 375px genişliklerde yatay kaydırma kontrol edildi; `npm run lint` ve `npm run build` çalıştırıldı.
 - **Açık konular:** S2 senaryosunun pasifleştirme adımı, Panel ekibi P9 (doktor pasifleştirme) özelliğini tamamladığında tekrar denenecek.
 - **Başka ekipten istek:** Ahmet Yasin'den Trello yerine açılan `docs/test/hatalar.md` dosyasının `AGENTS.md` (Bölüm 3) ve `README.md` klasör yapısına eklenmesi; Panel ekibinden S2 ve P9 testleri için admin paneline doktor pasifleştirme işlevinin eklenmesi.
+
+## 2026-12-01 19:55 — S4 mobil header testi, build uyarısı ve merge çakışması
+- **Kişi / araç:** Tuğba / Claude
+- **Dal:** test-tugba
+- **Ne yapıldı:** S4 gerçek telefonda ve bilgisayarın telefon modunda tekrar denendi. Gerçek telefonda header biraz taşıyor (Kaldı), telefon modunda taşma yok. 30 Kasım'da `git pull origin main` sırasında `tasks.md` dosyasında merge çakışması çıktı; gelen değişiklik (Incoming Change) kabul edildi. Düzeltme: 17 Kasım 22:40 kaydında dal adı `<calistigin-branch-adi>` olarak kalmış; doğrusu `test-tugba`. Eski kayıt değiştirilmedi.
+- **Değişen dosyalar:** `docs/test/senaryolar`, `logs/tugba.md`, `tasks.md`
+- **Neden:** tasks.md 66. madde (kapatıldı).
+- **Nasıl test edildi:** Gerçek telefon: Samsung Galaxy A35, Chrome (header biraz taşıyor). Bilgisayarda telefon modu: varsayılan genişlik, px değeri not edilmedi (taşma yok). `npm run build` çalıştırılırken Next.js güvenlik uyarısı çıktı.
+- **Açık konular:** Header gerçek telefonda taşıyor. Next.js 16.4.3 için güvenlik açığı uyarısı var (önerilen sürüm 16.4.6), yükseltme yapılmadı.
+- **Başka ekipten istek:** Site ekibi: mobil header taşması düzeltilmeli. Ahmet Yasin: Next.js 16.4.3 → 16.4.6 güvenlik güncellemesi değerlendirilmeli.
